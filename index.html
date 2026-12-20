@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>AZN OS Alpha 1.2</title>
+<title>AZN OS Alpha 1.3</title>
 <style>
 :root{color-scheme:dark;--bg:#06152c;--panel:#102b4b;--panel2:#0b203b;--blue:#168bff;--cyan:#39caff;--text:#f2f8ff;--muted:#9bb5d1;--border:#2b5680;--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -58,6 +58,11 @@ h3{font-size:16px;margin:8px 0 16px}
 input[type=text],input:not([type]){width:100%;background:#07192d;color:white;border:1px solid #315779;border-radius:13px;padding:14px;outline:none}
 .message{background:#12345a;padding:13px;border-radius:16px;margin:12px 0;font-size:13px;line-height:2;overflow-wrap:anywhere}
 #toast{position:fixed;bottom:calc(92px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:#17436a;padding:12px 18px;border:1px solid #4382b5;border-radius:15px;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}
+
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 8px}
+.pagination button{border:1px solid #3972a4;background:#123657;color:#f2f8ff;border-radius:13px;padding:11px 15px;min-width:92px}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.page-indicator{font-size:12px;color:var(--muted);text-align:center;flex:1}
 .search{margin:0 0 16px}
 .search input{background:#0b203b;border:1px solid var(--border);border-radius:14px;color:var(--text);padding:13px;width:100%}
 .muted-note{font-size:12px;color:var(--muted);line-height:2}
@@ -121,13 +126,43 @@ function openScreen(name){
  const names={store:['AZN Store','فروشگاه برنامه‌های AZN'],browser:['AZN Browser','مرورگر اختصاصی AZN'],gallery:['گالری','مدیریت تصاویر و ویدئوها'],files:['فایل‌ها','مدیریت فایل‌ها'],messages:['پیام‌ها','مدیریت پیام‌ها'],phone:['تماس‌ها','مدیریت تماس‌ها'],camera:['دوربین','محیط دوربین در نسخه بعدی'],calendar:['تقویم','تقویم چندزبانه AZN'],music:['موسیقی','پخش‌کننده موسیقی AZN'],video:['ویدئو','پخش‌کننده ویدئو AZN']};
  const item=names[name]||['AZN','بخش در حال توسعه'];screen.innerHTML=title(item[0])+'<div class="card"><p>'+item[1]+'</p><p class="muted-note">این بخش در نسخه‌های بعدی توسعه داده می‌شود. در حال حاضر دسترسی واقعی به سخت‌افزار یا اطلاعات گوشی ندارد.</p></div>';
 }
+let appPage=0;
+const appsPerPage=8;
+let appSearchQuery='';
 function apps(){
- screen.innerHTML=title('همه برنامه‌ها')+'<div class="search"><input id="app-search" placeholder="جست‌وجوی برنامه..." oninput="filterApps(this.value)"></div><div id="app-results">'+renderApps()+'</div>';
+ appPage=0;
+ appSearchQuery='';
+ screen.innerHTML=title('همه برنامه‌ها')+
+ '<div class="search"><input id="app-search" placeholder="جست‌وجوی برنامه..." oninput="filterApps(this.value)"></div>'+
+ '<div id="app-results"></div><div id="app-pagination" class="pagination"></div>';
+ renderAppPage();
 }
-function filterApps(q){const list=appList.filter(x=>x[1].toLowerCase().includes(q.trim().toLowerCase()));document.getElementById('app-results').innerHTML=renderApps(list)}
-function control(){
- const items=[['◉','Wi-Fi'],['ᛒ','بلوتوث'],['⇅','داده موبایل'],['⌖','مکان'],['✈','حالت پرواز'],['☾','حالت شب'],['▣','ذخیره باتری'],['◉','مزاحم نشوید']];
- screen.innerHTML=title('مرکز کنترل')+'<div class="tilegrid">'+items.map(x=>'<button class="tile active" onclick="this.classList.toggle(\'active\');toast(\''+x[1]+' — فقط وضعیت نمایشی\')"><div style="font-size:27px;margin-bottom:9px">'+x[0]+'</div>'+x[1]+'</button>').join('')+'</div><div class="card" style="margin-top:17px"><div class="row"><span>☀ روشنایی نمایشی</span><span id="bv">70%</span></div><input class="slider" type="range" min="0" max="100" value="70" oninput="document.getElementById(\'bv\').textContent=this.value+\'%\'"><div class="row"><span>♫ صدا (نمایشی)</span><span id="sv">60%</span></div><input class="slider" type="range" min="0" max="100" value="60" oninput="document.getElementById(\'sv\').textContent=this.value+\'%\'"></div><p class="muted-note">کلیدهای این نسخه فقط رابط نمایشی هستند و تنظیمات واقعی Wi-Fi، بلوتوث یا صدای گوشی را تغییر نمی‌دهند.</p>';
+function filterApps(q){
+ appSearchQuery=q.trim().toLowerCase();
+ appPage=0;
+ renderAppPage();
+}
+function renderAppPage(){
+ const results=document.getElementById('app-results');
+ const pagination=document.getElementById('app-pagination');
+ if(!results||!pagination)return;
+ const list=appList.filter(x=>x[1].toLowerCase().includes(appSearchQuery));
+ const pageCount=Math.max(1,Math.ceil(list.length/appsPerPage));
+ if(appPage>=pageCount)appPage=pageCount-1;
+ const start=appPage*appsPerPage;
+ const pageItems=list.slice(start,start+appsPerPage);
+ results.innerHTML=pageItems.length?renderApps(pageItems):'<div class="card muted-note">برنامه‌ای با این نام پیدا نشد.</div>';
+ pagination.innerHTML=
+ '<button '+(appPage===0?'disabled':'')+' onclick="changeAppPage(-1)">قبلی</button>'+
+ '<div class="page-indicator">صفحه '+(appPage+1)+' از '+pageCount+' · '+list.length+' برنامه</div>'+
+ '<button '+(appPage>=pageCount-1?'disabled':'')+' onclick="changeAppPage(1)">بعدی</button>';
+}
+function changeAppPage(direction){
+ const list=appList.filter(x=>x[1].toLowerCase().includes(appSearchQuery));
+ const pageCount=Math.max(1,Math.ceil(list.length/appsPerPage));
+ appPage=Math.min(pageCount-1,Math.max(0,appPage+direction));
+ renderAppPage();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function settings(){
  screen.innerHTML=title('تنظیمات AZN')+'<div class="card">'+
@@ -136,7 +171,7 @@ function settings(){
  '<div class="row" onclick="openScreen(\'ai\')"><span>◉ دستیار هوشمند</span><span>›</span></div>'+
  '<div class="row" onclick="simpleInfo(\'امنیت و حریم خصوصی\')"><span>♢ امنیت و حریم خصوصی</span><span>›</span></div>'+
  '<div class="row" onclick="simpleInfo(\'باتری\')"><span>▣ باتری</span><span>›</span></div>'+
- '<div class="row" onclick="simpleInfo(\'درباره AZN OS Alpha 1.2\')"><span>ⓘ درباره سیستم</span><span>›</span></div></div>';
+ '<div class="row" onclick="simpleInfo(\'درباره AZN OS Alpha 1.3\')"><span>ⓘ درباره سیستم</span><span>›</span></div></div>';
 }
 function simpleInfo(name){screen.innerHTML=title(name)+'<div class="card"><p>'+name+'</p><p class="muted-note">این بخش در نسخه‌های بعدی تکمیل می‌شود.</p></div>'}
 function themes(){
