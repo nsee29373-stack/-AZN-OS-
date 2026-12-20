@@ -1,425 +1,168 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06152c">
-<title>AZN OS Alpha 1.0</title>
+<meta name="description" content="AZN OS Alpha — Beyond Mobile">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>AZN OS Alpha 1.1</title>
 <style>
-:root{
- --bg:#06152c;--panel:#102b4b;--panel2:#0b203b;
- --blue:#168bff;--cyan:#39caff;--text:#f2f8ff;
- --muted:#9bb5d1;--border:#234c76;
-}
+:root{color-scheme:dark;--bg:#06152c;--panel:#102b4b;--panel2:#0b203b;--blue:#168bff;--cyan:#39caff;--text:#f2f8ff;--muted:#9bb5d1;--border:#2b5680;--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{
- margin:0;background:#020916;color:var(--text);
- font-family:Tahoma,Arial,sans-serif;
- min-height:100dvh;
-}
-button{font:inherit;color:inherit;cursor:pointer}
-#device{
- max-width:480px;min-height:100dvh;margin:auto;
- position:relative;overflow:hidden;
- background:
- radial-gradient(ellipse at 75% 15%,#124c8c 0,transparent 42%),
- radial-gradient(ellipse at 10% 85%,#07345d 0,transparent 40%),
- linear-gradient(145deg,var(--bg),#020b19);
-}
-header{
- height:43px;padding:12px 19px;
- display:flex;justify-content:space-between;
- font-size:12px;color:#d9ecff;
-}
-#screen{padding:10px 17px 95px;min-height:calc(100dvh - 43px)}
-.logo{
- text-align:center;font-size:43px;font-weight:bold;
- font-style:italic;letter-spacing:3px;
- color:white;text-shadow:0 0 25px var(--cyan);
- margin:20px 0 4px;
-}
-.subtitle{text-align:center;color:var(--cyan);font-size:12px}
-.clock{text-align:center;font-size:51px;font-weight:200;margin:17px 0 2px}
-.date{text-align:center;color:var(--muted);font-size:13px}
-.card{
- background:linear-gradient(145deg,#153a61dd,#091b33ee);
- border:1px solid var(--border);
- border-radius:23px;padding:17px;
- box-shadow:0 8px 30px #0005;
-}
-.widget{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin:25px 0;
-}
-.weather{font-size:29px;margin:12px 0}
-.weather small{display:block;font-size:12px;color:var(--muted)}
-.appgrid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:23px 10px;margin-top:27px;
-}
-.app{
- text-align:center;border:0;background:none;
- display:flex;flex-direction:column;align-items:center;
- gap:7px;font-size:11px;
-}
-.appicon{
- width:53px;height:53px;border-radius:17px;
- display:grid;place-items:center;font-size:25px;
- background:linear-gradient(145deg,#168bff,#102c60);
- border:1px solid #65caff77;
- box-shadow:0 5px 15px #008cff33;
-}
-.dock{
- position:fixed;bottom:13px;left:50%;
- transform:translateX(-50%);
- width:min(440px,92%);
- display:flex;justify-content:space-around;
- background:#102a48dd;backdrop-filter:blur(20px);
- border:1px solid #3972a4;border-radius:24px;
- padding:12px 8px;z-index:5;
-}
-.dock button{background:none;border:0;font-size:23px}
+html{min-height:100%;background:#020916}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#020916;color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#device{width:100%;max-width:520px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 12%,#124c8c 0,transparent 42%),radial-gradient(ellipse at 8% 82%,#07345d 0,transparent 42%),linear-gradient(145deg,var(--bg),#020b19)}
+.status{height:42px;flex:0 0 42px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 5px;display:flex;align-items:center;justify-content:space-between;color:#d9ecff;font-size:12px}
+#screen{width:100%;flex:1;padding:12px 20px 20px;min-width:0}
+.logo{text-align:center;font-size:46px;font-weight:800;font-style:italic;letter-spacing:4px;color:#fff;text-shadow:0 0 28px var(--cyan);margin:18px 0 2px}
+.subtitle{text-align:center;color:var(--cyan);font-size:13px;letter-spacing:.5px}
+.clock{text-align:center;font-size:53px;font-weight:300;margin:24px 0 3px;line-height:1.35}
+.date{text-align:center;color:var(--muted);font-size:13px;min-height:25px}
+.widget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:27px 0 29px}
+.card{min-width:0;background:linear-gradient(145deg,#153a61e8,#091b33f2);border:1px solid var(--border);border-radius:25px;padding:18px 15px;box-shadow:0 8px 26px #0004}
+.widget .card{min-height:172px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.card small{font-size:12px;color:var(--muted);line-height:1.9}
+.weather{font-size:38px;line-height:1.2}
+.ai-card-icon{font-size:38px;color:var(--cyan)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 17px}
+.section-head h2{font-size:17px;margin:0}
+.section-head button{border:0;background:none;color:var(--cyan);font-size:12px}
+.appgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 9px;margin:20px 0 14px}
+.app{min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;line-height:1.5;text-align:center;padding:0}
+.appicon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,var(--blue),#102c60);border:1px solid #65caff77;box-shadow:0 5px 15px #008cff33}
+.dock{position:sticky;bottom:0;z-index:5;width:calc(100% - 40px);max-width:480px;margin:10px auto calc(12px + var(--safe-bottom));padding:10px 7px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#102a48ed;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #3972a4;border-radius:25px;box-shadow:0 8px 25px #0005}
+.dock button{min-width:0;min-height:48px;border:0;border-radius:16px;background:transparent;font-size:23px;display:grid;place-items:center}
+.dock button:active,.app:active{transform:scale(.94)}
 h3{font-size:16px;margin:8px 0 16px}
-.row{
- display:flex;justify-content:space-between;
- align-items:center;padding:14px 0;
- border-bottom:1px solid #ffffff15;font-size:13px;
-}
-.tilegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{
- background:#17375a;border:1px solid #28547e;
- border-radius:18px;padding:17px 10px;
- text-align:center;font-size:13px;
-}
-.tile.active{background:#0879d8;border-color:#59caff}
-.slider{width:100%;accent-color:var(--cyan);margin:14px 0}
-.themes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.theme{
- border:2px solid transparent;border-radius:18px;
- overflow:hidden;background:#102b4b;padding:7px;
- text-align:center;font-size:12px;
-}
-.theme.selected{border-color:var(--cyan)}
-.preview{height:95px;border-radius:12px;margin-bottom:8px}
-.light{background:linear-gradient(135deg,#d9f1ff,#fff)}
-.colorful{background:linear-gradient(135deg,#f54ca4,#ffbc42,#168bff)}
-.luxury{background:linear-gradient(135deg,#090909,#9b8b68)}
-.dark{background:linear-gradient(135deg,#06152c,#087fd4)}
-.action{
- width:100%;padding:14px;border:0;border-radius:15px;
- background:linear-gradient(90deg,#0879db,#24baff);
- font-weight:bold;margin-top:12px;
-}
-.secondary{background:#183858;border:1px solid #37658e}
 .screen-title{font-size:22px;margin:12px 0 20px}
 .back{background:none;border:0;color:var(--cyan);padding:10px 0}
-.ai-orb{
- width:130px;height:130px;border-radius:50%;
- margin:28px auto;display:grid;place-items:center;
- font-size:57px;background:radial-gradient(circle,#39caff,#0755a4 55%,#06152c);
- box-shadow:0 0 45px #078cff99;
-}
-input{
- width:100%;background:#07192d;color:white;
- border:1px solid #315779;border-radius:13px;
- padding:14px;outline:none;
-}
-.hidden{display:none!important}
-.message{
- background:#12345a;padding:13px;border-radius:16px;
- margin:12px 0;font-size:13px;line-height:2;
-}
-#toast{
- position:fixed;bottom:90px;left:50%;
- transform:translateX(-50%);
- background:#17436a;padding:12px 20px;
- border-radius:15px;display:none;z-index:10;
- font-size:12px;white-space:nowrap;
-}
-body.lightmode{
- --bg:#e9f4ff;--panel:#fff;--panel2:#edf5ff;
- --text:#102b48;--muted:#56718c;--border:#c2d8ec;
-}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #ffffff15;font-size:13px}
+.row:last-child{border-bottom:0}
+.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#17375a;border:1px solid #28547e;border-radius:18px;padding:17px 10px;text-align:center;font-size:13px}
+.tile.active{background:#0879d8;border-color:#59caff}
+.slider{width:100%;accent-color:var(--cyan);margin:14px 0}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme{border:2px solid transparent;border-radius:18px;overflow:hidden;background:#102b4b;padding:8px;text-align:center;font-size:12px}
+.theme.selected{border-color:var(--cyan)}
+.preview{height:88px;border-radius:12px;margin-bottom:8px}
+.light{background:linear-gradient(135deg,#d9f1ff,#fff)}.colorful{background:linear-gradient(135deg,#f54ca4,#ffbc42,#168bff)}.luxury{background:linear-gradient(135deg,#090909,#9b8b68)}.dark{background:linear-gradient(135deg,#06152c,#087fd4)}
+.action{width:100%;padding:14px;border:0;border-radius:15px;background:linear-gradient(90deg,#0879db,#24baff);font-weight:bold;margin-top:12px}
+.secondary{background:#183858;border:1px solid #37658e}
+.ai-orb{width:126px;height:126px;border-radius:50%;margin:28px auto;display:grid;place-items:center;font-size:57px;background:radial-gradient(circle,#39caff,#0755a4 55%,#06152c);box-shadow:0 0 45px #078cff99}
+input[type=text],input:not([type]){width:100%;background:#07192d;color:white;border:1px solid #315779;border-radius:13px;padding:14px;outline:none}
+.message{background:#12345a;padding:13px;border-radius:16px;margin:12px 0;font-size:13px;line-height:2;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:calc(92px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:#17436a;padding:12px 18px;border:1px solid #4382b5;border-radius:15px;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}
+.search{margin:0 0 16px}
+.search input{background:#0b203b;border:1px solid var(--border);border-radius:14px;color:var(--text);padding:13px;width:100%}
+.muted-note{font-size:12px;color:var(--muted);line-height:2}
+body.lightmode{color-scheme:light;--bg:#e9f4ff;--panel:#fff;--panel2:#edf5ff;--text:#102b48;--muted:#56718c;--border:#c2d8ec}
 body.lightmode #device{background:linear-gradient(145deg,#e8f4ff,#cbdff5)}
-body.lightmode .card{background:#ffffffdd}
-body.lightmode .tile{background:#e0efff;color:#102b48}
-body.lightmode .dock{background:#ffffffdd}
-body.lightmode input{background:#fff;color:#102b48}
-@media(min-width:500px){
- #device{border-left:1px solid #234c76;border-right:1px solid #234c76}
-}
+body.lightmode .card{background:#ffffffdf}body.lightmode .tile{background:#e0efff;color:#102b48}body.lightmode .dock{background:#ffffffed}body.lightmode .search input,body.lightmode input{background:#fff;color:#102b48}
+@media(max-width:360px){#screen{padding-inline:14px}.widget{gap:9px}.widget .card{min-height:155px;padding:14px 9px}.appgrid{gap:19px 5px}.appicon{width:49px;height:49px}}
+@media(min-width:600px){#device{border-inline:1px solid #234c76;box-shadow:0 0 50px #0008}}
+@media(prefers-reduced-motion:no-preference){button,.appicon{transition:transform .16s ease,background .2s ease}}
+@media(display-mode:standalone){.status{padding-top:calc(10px + env(safe-area-inset-top,0px))}body{background:var(--bg)}}
 </style>
 </head>
 <body>
 <div id="device">
-<header>
- <span>AZN OS</span>
- <span>◈  Wi-Fi　▮▮　100%</span>
-</header>
-
-<main id="screen"></main>
-
-<nav class="dock">
- <button onclick="home()">⌂</button>
- <button onclick="openScreen('apps')">▦</button>
- <button onclick="openScreen('ai')">◉</button>
- <button onclick="openScreen('control')">☷</button>
- <button onclick="openScreen('settings')">⚙</button>
+<header class="status"><span id="status-time">--:--</span><span>◈　Wi-Fi　▮▮　100%</span></header>
+<main id="screen" aria-live="polite"></main>
+<nav class="dock" aria-label="میانبرهای اصلی">
+<button aria-label="خانه" onclick="home()">⌂</button>
+<button aria-label="برنامه‌ها" onclick="openScreen('apps')">▦</button>
+<button aria-label="دستیار هوشمند" onclick="openScreen('ai')">◉</button>
+<button aria-label="مرکز کنترل" onclick="openScreen('control')">☷</button>
+<button aria-label="تنظیمات" onclick="openScreen('settings')">⚙</button>
 </nav>
 </div>
-<div id="toast"></div>
-
+<div id="toast" role="status"></div>
 <script>
+'use strict';
 const screen=document.getElementById('screen');
-let current='home';
-let currentTheme='dark';
-let page=0;
-
-function toast(t){
- const el=document.getElementById('toast');
- el.textContent=t;el.style.display='block';
- setTimeout(()=>el.style.display='none',2200);
-}
-function time(){
- return new Date().toLocaleTimeString('fa-IR',{
- hour:'2-digit',minute:'2-digit'
- });
-}
-function date(){
- return new Date().toLocaleDateString('fa-IR',{
- weekday:'long',year:'numeric',month:'long',day:'numeric'
- });
-}
+const appList=[
+['◉','AZN AI','ai'],['▣','فروشگاه','store'],['◎','مرورگر','browser'],['⚙','تنظیمات','settings'],
+['✿','گالری','gallery'],['▤','پیام‌ها','messages'],['☎','تماس‌ها','phone'],['◉','دوربین','camera'],
+['▱','فایل‌ها','files'],['▦','تقویم','calendar'],['♫','موسیقی','music'],['▶','ویدئو','video']
+];
+let currentTheme=localStorage.getItem('azn-theme')||'dark';
+let toastTimer;
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2100)}
+function time(){return new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}
+function date(){return new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+function updateClock(){const t=time();const el=document.getElementById('live-clock');if(el)el.textContent=t;document.getElementById('status-time').textContent=t}
+function app(icon,name,target){return '<button class="app" onclick="openScreen(\\''+target+'\\')"><span class="appicon">'+icon+'</span><span>'+name+'</span></button>'}
+function renderApps(items=appList){return '<div class="appgrid">'+items.map(x=>app(...x)).join('')+'</div>'}
 function home(){
- current='home';
- screen.innerHTML=`
- <div class="logo">AZN</div>
- <div class="subtitle">BEYOND MOBILE</div>
- <div class="clock">${time()}</div>
- <div class="date">${date()}</div>
- <div class="widget">
-  <div class="card">
-   <small>وضعیت هوا</small>
-   <div class="weather">☀️</div>
-   <small>اطلاعات آب‌وهوا در نسخه بعدی</small>
-  </div>
-  <div class="card" onclick="openScreen('ai')">
-   <div style="font-size:35px;text-align:center;margin:10px">◉</div>
-   <div style="text-align:center;color:var(--cyan)">AZN AI</div>
-   <small>دستیار هوشمند</small>
-  </div>
- </div>
- <h3>برنامه‌های من</h3>
- <div class="appgrid">
- ${app('◉','AZN AI','ai')}
- ${app('▣','فروشگاه','store')}
- ${app('◎','مرورگر','browser')}
- ${app('⚙','تنظیمات','settings')}
- ${app('✿','گالری','gallery')}
- ${app('▤','پیام‌ها','messages')}
- ${app('☎','تماس‌ها','phone')}
- ${app('◉','دوربین','camera')}
- ${app('▱','فایل‌ها','files')}
- ${app('▦','تقویم','calendar')}
- ${app('♫','موسیقی','music')}
- ${app('▶','ویدئو','video')}
- </div>`;
+ screen.innerHTML='<div class="logo">AZN</div><div class="subtitle">BEYOND MOBILE</div><div class="clock" id="live-clock">'+time()+'</div><div class="date">'+date()+'</div>'+
+ '<section class="widget"><button class="card" style="color:inherit" onclick="toast(\\'اطلاعات آب‌وهوا در نسخه بعدی اضافه می‌شود\\')"><small>وضعیت هوا</small><span class="weather">☀️</span><small>اطلاعات آب‌وهوا<br>در نسخه بعدی</small></button>'+
+ '<button class="card" style="color:inherit" onclick="openScreen(\\'ai\\')"><span class="ai-card-icon">◉</span><span style="color:var(--cyan)">AZN AI</span><small>دستیار هوشمند</small></button></section>'+
+ '<div class="section-head"><h2>برنامه‌های من</h2><button onclick="openScreen(\\'apps\\')">همه برنامه‌ها ←</button></div>'+renderApps();
+ current='home';updateClock();
 }
-function app(icon,name,target){
- return `<button class="app" onclick="openScreen('${target}')">
- <span class="appicon">${icon}</span>${name}</button>`;
-}
-function back(){
- home();
-}
-function title(t){
- return `<button class="back" onclick="back()">← بازگشت</button>
- <div class="screen-title">${t}</div>`;
-}
+function title(t){return '<button class="back" onclick="home()">← بازگشت</button><div class="screen-title">'+t+'</div>'}
 function openScreen(name){
  current=name;
- if(name==='home'){home();return}
- if(name==='control'){control();return}
- if(name==='settings'){settings();return}
- if(name==='themes'){themes();return}
- if(name==='ai'){ai();return}
- if(name==='apps'){apps();return}
- if(name==='store'){simple('AZN Store','فروشگاه برنامه‌های AZN');return}
- if(name==='browser'){simple('AZN Browser','مرورگر اختصاصی AZN');return}
- if(name==='gallery'){simple('گالری','مدیریت تصاویر و ویدئوها');return}
- if(name==='files'){simple('فایل‌ها','مدیریت فایل‌های دستگاه');return}
- if(name==='messages'){simple('پیام‌ها','مدیریت پیام‌ها');return}
- if(name==='phone'){simple('تماس‌ها','مدیریت تماس‌ها');return}
- if(name==='camera'){simple('دوربین','محیط دوربین در نسخه بعدی');return}
- if(name==='calendar'){simple('تقویم','تقویم چندزبانه AZN');return}
- if(name==='music'){simple('موسیقی','پخش‌کننده موسیقی AZN');return}
- if(name==='video'){simple('ویدئو','پخش‌کننده ویدئو AZN');return}
-}
-function simple(t,desc){
- screen.innerHTML=title(t)+
- `<div class="card"><p>${desc}</p>
- <p style="color:var(--muted);font-size:12px">این بخش در نسخه‌های بعدی توسعه داده می‌شود.</p>
- </div>`;
-}
-function control(){
- screen.innerHTML=title('مرکز کنترل')+`
- <div class="tilegrid">
- ${tile('◉','Wi-Fi')}
- ${tile('ᛒ','بلوتوث')}
- ${tile('⇅','داده موبایل')}
- ${tile('⌖','مکان')}
- ${tile('✈','حالت پرواز')}
- ${tile('☾','حالت شب')}
- ${tile('▣','ذخیره باتری')}
- ${tile('◉','مزاحم نشوید')}
- </div>
- <div class="card" style="margin-top:17px">
- <div class="row"><span>☀ روشنایی</span><span id="bv">70%</span></div>
- <input class="slider" type="range" min="0" max="100" value="70"
- oninput="document.getElementById('bv').textContent=this.value+'%'">
- <div class="row"><span>♫ صدا</span><span id="sv">60%</span></div>
- <input class="slider" type="range" min="0" max="100" value="60"
- oninput="document.getElementById('sv').textContent=this.value+'%'">
- </div>`;
-}
-function tile(icon,name){
- return `<button class="tile active" onclick="this.classList.toggle('active');toast('${name}: تغییر وضعیت')">
- <div style="font-size:27px;margin-bottom:9px">${icon}</div>${name}</button>`;
-}
-function settings(){
- screen.innerHTML=title('تنظیمات AZN')+`
- <div class="card">
- <div class="row" onclick="openScreen('themes')"><span>🎨 ظاهر و پوسته‌ها</span><span>›</span></div>
- <div class="row" onclick="openScreen('languages')"><span>◎ زبان سیستم</span><span>›</span></div>
- <div class="row" onclick="openScreen('ai')"><span>◉ دستیار هوشمند</span><span>›</span></div>
- <div class="row" onclick="simple('امنیت','مدیریت حریم خصوصی و امنیت')"><span>♢ امنیت و حریم خصوصی</span><span>›</span></div>
- <div class="row" onclick="simple('باتری','مدیریت مصرف انرژی')"><span>▣ باتری</span><span>›</span></div>
- <div class="row" onclick="simple('درباره AZN','AZN OS Alpha 1.0')"><span>ⓘ درباره سیستم</span><span>›</span></div>
- </div>`;
-}
-function themes(){
- screen.innerHTML=title('ظاهر و پوسته‌ها')+`
- <div class="themes">
- <button class="theme ${currentTheme==='dark'?'selected':''}" onclick="setTheme('dark')">
- <div class="preview dark"></div>AZN Dark<br>پیش‌فرض
- </button>
- <button class="theme ${currentTheme==='light'?'selected':''}" onclick="setTheme('light')">
- <div class="preview light"></div>AZN Light
- </button>
- <button class="theme ${currentTheme==='colorful'?'selected':''}" onclick="setTheme('colorful')">
- <div class="preview colorful"></div>AZN Color
- </button>
- <button class="theme ${currentTheme==='luxury'?'selected':''}" onclick="setTheme('luxury')">
- <div class="preview luxury"></div>AZN Luxury
- </button>
- </div>
- <p style="font-size:12px;color:var(--muted);line-height:2">
- پوسته‌ها ظاهر صفحه و رنگ‌های رابط را تغییر می‌دهند.
- </p>`;
-}
-function setTheme(t){
- currentTheme=t;
- document.body.classList.toggle('lightmode',t==='light');
- const colors={
- dark:['#06152c','#168bff','#39caff'],
- light:['#e9f4ff','#168bff','#39caff'],
- colorful:['#251044','#b34dff','#ff67ad'],
- luxury:['#111111','#a58c58','#e2c98b']
- };
- const c=colors[t];
- document.documentElement.style.setProperty('--bg',c[0]);
- document.documentElement.style.setProperty('--blue',c[1]);
- document.documentElement.style.setProperty('--cyan',c[2]);
- themes();
- toast('پوسته تغییر کرد');
-}
-function ai(){
- screen.innerHTML=title('AZN AI')+`
- <div class="ai-orb">◉</div>
- <div style="text-align:center;color:var(--cyan)">دستیار هوشمند AZN</div>
- <p style="text-align:center;font-size:13px;color:var(--muted)">
- سلام! چه کاری می‌توانم برای شما انجام دهم؟
- </p>
- <div id="chat"></div>
- <div class="card" style="margin-top:25px">
- <input id="prompt" placeholder="فرمان یا پیام خود را بنویسید...">
- <button class="action" onclick="sendAI()">ارسال پیام</button>
- <button class="action secondary" onclick="toast('قابلیت صوتی در نسخه بعدی فعال می‌شود')">🎙 فرمان صوتی</button>
- </div>`;
-}
-function sendAI(){
- const input=document.getElementById('prompt');
- const value=input.value.trim();
- if(!value)return;
- document.getElementById('chat').innerHTML+=
- `<div class="message">شما: ${escapeHTML(value)}</div>
- <div class="message">AZN AI: این فرمان در نمونه اولیه ثبت شد. اتصال به موتور هوش مصنوعی در مرحله توسعه بعدی انجام می‌شود.</div>`;
- input.value='';
-}
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- }[c]));
+ if(name==='home')return home();
+ if(name==='apps')return apps();
+ if(name==='control')return control();
+ if(name==='settings')return settings();
+ if(name==='themes')return themes();
+ if(name==='languages')return languages();
+ if(name==='ai')return ai();
+ const names={store:['AZN Store','فروشگاه برنامه‌های AZN'],browser:['AZN Browser','مرورگر اختصاصی AZN'],gallery:['گالری','مدیریت تصاویر و ویدئوها'],files:['فایل‌ها','مدیریت فایل‌ها'],messages:['پیام‌ها','مدیریت پیام‌ها'],phone:['تماس‌ها','مدیریت تماس‌ها'],camera:['دوربین','محیط دوربین در نسخه بعدی'],calendar:['تقویم','تقویم چندزبانه AZN'],music:['موسیقی','پخش‌کننده موسیقی AZN'],video:['ویدئو','پخش‌کننده ویدئو AZN']};
+ const item=names[name]||['AZN','بخش در حال توسعه'];screen.innerHTML=title(item[0])+'<div class="card"><p>'+item[1]+'</p><p class="muted-note">این بخش در نسخه‌های بعدی توسعه داده می‌شود. در حال حاضر دسترسی واقعی به سخت‌افزار یا اطلاعات گوشی ندارد.</p></div>';
 }
 function apps(){
- screen.innerHTML=title('همه برنامه‌ها')+
- `<div class="appgrid">
- ${app('◉','AZN AI','ai')}
- ${app('▣','فروشگاه','store')}
- ${app('◎','مرورگر','browser')}
- ${app('⚙','تنظیمات','settings')}
- ${app('✿','گالری','gallery')}
- ${app('▤','پیام‌ها','messages')}
- ${app('☎','تماس‌ها','phone')}
- ${app('◉','دوربین','camera')}
- ${app('▱','فایل‌ها','files')}
- ${app('▦','تقویم','calendar')}
- ${app('♫','موسیقی','music')}
- ${app('▶','ویدئو','video')}
- </div>`;
+ screen.innerHTML=title('همه برنامه‌ها')+'<div class="search"><input id="app-search" placeholder="جست‌وجوی برنامه..." oninput="filterApps(this.value)"></div><div id="app-results">'+renderApps()+'</div>';
+}
+function filterApps(q){const list=appList.filter(x=>x[1].toLowerCase().includes(q.trim().toLowerCase()));document.getElementById('app-results').innerHTML=renderApps(list)}
+function control(){
+ const items=[['◉','Wi-Fi'],['ᛒ','بلوتوث'],['⇅','داده موبایل'],['⌖','مکان'],['✈','حالت پرواز'],['☾','حالت شب'],['▣','ذخیره باتری'],['◉','مزاحم نشوید']];
+ screen.innerHTML=title('مرکز کنترل')+'<div class="tilegrid">'+items.map(x=>'<button class="tile active" onclick="this.classList.toggle(\\'active\\');toast(\\''+x[1]+' — فقط وضعیت نمایشی\\')"><div style="font-size:27px;margin-bottom:9px">'+x[0]+'</div>'+x[1]+'</button>').join('')+'</div><div class="card" style="margin-top:17px"><div class="row"><span>☀ روشنایی نمایشی</span><span id="bv">70%</span></div><input class="slider" type="range" min="0" max="100" value="70" oninput="document.getElementById(\\'bv\\').textContent=this.value+\\'%\\'"><div class="row"><span>♫ صدا (نمایشی)</span><span id="sv">60%</span></div><input class="slider" type="range" min="0" max="100" value="60" oninput="document.getElementById(\\'sv\\').textContent=this.value+\\'%\\'"></div><p class="muted-note">کلیدهای این نسخه فقط رابط نمایشی هستند و تنظیمات واقعی Wi-Fi، بلوتوث یا صدای گوشی را تغییر نمی‌دهند.</p>';
+}
+function settings(){
+ screen.innerHTML=title('تنظیمات AZN')+'<div class="card">'+
+ '<div class="row" onclick="openScreen(\\'themes\\')"><span>🎨 ظاهر و پوسته‌ها</span><span>›</span></div>'+
+ '<div class="row" onclick="openScreen(\\'languages\\')"><span>◎ زبان سیستم</span><span>›</span></div>'+
+ '<div class="row" onclick="openScreen(\\'ai\\')"><span>◉ دستیار هوشمند</span><span>›</span></div>'+
+ '<div class="row" onclick="simpleInfo(\\'امنیت و حریم خصوصی\\')"><span>♢ امنیت و حریم خصوصی</span><span>›</span></div>'+
+ '<div class="row" onclick="simpleInfo(\\'باتری\\')"><span>▣ باتری</span><span>›</span></div>'+
+ '<div class="row" onclick="simpleInfo(\\'درباره AZN OS Alpha 1.1\\')"><span>ⓘ درباره سیستم</span><span>›</span></div></div>';
+}
+function simpleInfo(name){screen.innerHTML=title(name)+'<div class="card"><p>'+name+'</p><p class="muted-note">این بخش در نسخه‌های بعدی تکمیل می‌شود.</p></div>'}
+function themes(){
+ const data=[['dark','dark','AZN Dark','پیش‌فرض'],['light','light','AZN Light','روشن'],['colorful','colorful','AZN Color','رنگی'],['luxury','luxury','AZN Luxury','لوکس']];
+ screen.innerHTML=title('ظاهر و پوسته‌ها')+'<div class="themes">'+data.map(x=>'<button class="theme '+(currentTheme===x[0]?'selected':'')+'" onclick="setTheme(\\''+x[0]+'\\')"><div class="preview '+x[1]+'"></div>'+x[2]+'<br>'+x[3]+'</button>').join('')+'</div><p class="muted-note">انتخاب پوسته در همین مرورگر ذخیره می‌شود.</p>';
+}
+function setTheme(t){
+ currentTheme=t;localStorage.setItem('azn-theme',t);
+ const colors={dark:['#06152c','#168bff','#39caff'],light:['#e9f4ff','#168bff','#168bff'],colorful:['#251044','#b34dff','#ff67ad'],luxury:['#111111','#a58c58','#e2c98b']};
+ const c=colors[t];document.documentElement.style.setProperty('--bg',c[0]);document.documentElement.style.setProperty('--blue',c[1]);document.documentElement.style.setProperty('--cyan',c[2]);document.body.classList.toggle('lightmode',t==='light');themes();toast('پوسته ذخیره شد');
+}
+function applySavedTheme(){
+ const t=currentTheme,colors={dark:['#06152c','#168bff','#39caff'],light:['#e9f4ff','#168bff','#168bff'],colorful:['#251044','#b34dff','#ff67ad'],luxury:['#111111','#a58c68','#e2c98b']};const c=colors[t]||colors.dark;
+ document.documentElement.style.setProperty('--bg',c[0]);document.documentElement.style.setProperty('--blue',c[1]);document.documentElement.style.setProperty('--cyan',c[2]);document.body.classList.toggle('lightmode',t==='light');
 }
 function languages(){
- screen.innerHTML=title('زبان سیستم')+`
- <div class="card">
- ${['فارسی','English','العربية','Deutsch','Français','中文','日本語','हिन्दी','Español'].map(x=>
- `<div class="row" onclick="toast('زبان ${x} در نسخه نمایشی انتخاب شد')">${x}<span>›</span></div>`
- ).join('')}
- <p style="font-size:11px;color:var(--muted)">زبان‌های بیشتر در نسخه‌های بعدی اضافه می‌شوند.</p>
- </div>`;
+ const langs=['فارسی','English','العربية','Deutsch','Français','中文','日本語','हिन्दी','Español'];
+ screen.innerHTML=title('زبان سیستم')+'<div class="card">'+langs.map(x=>'<div class="row" onclick="toast(\\'زبان '+x+' هنوز به رابط کامل متصل نشده است\\')">'+x+'<span>›</span></div>').join('')+'<p class="muted-note">فهرست زبان‌ها آماده است؛ ترجمه کامل رابط در مرحله توسعه چندزبانه انجام می‌شود.</p></div>';
 }
-function lock(){
- current='lock';
- screen.innerHTML=`
- <div class="logo" style="margin-top:65px">AZN</div>
- <div class="subtitle">BEYOND MOBILE</div>
- <div class="clock" style="margin-top:65px">${time()}</div>
- <div class="date">${date()}</div>
- <div style="text-align:center;font-size:60px;margin-top:100px">◎</div>
- <button class="action" onclick="home()">باز کردن قفل نمایشی</button>
- <p style="text-align:center;color:var(--muted);font-size:11px">این قفل صرفاً نمایشی است.</p>`;
+function ai(){
+ screen.innerHTML=title('AZN AI')+'<div class="ai-orb">◉</div><div style="text-align:center;color:var(--cyan)">دستیار هوشمند AZN</div><p class="muted-note" style="text-align:center">سلام! محیط آزمایشی دستیار AZN.</p><div id="chat"></div><div class="card" style="margin-top:22px"><input id="prompt" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key===\\'Enter\\')sendAI()"><button class="action" onclick="sendAI()">ارسال پیام</button><button class="action secondary" onclick="voiceInfo()">🎙 فرمان صوتی</button></div><p class="muted-note">این نسخه هنوز به موتور هوش مصنوعی یا کنترل صوتی گوشی متصل نیست.</p>';
 }
-function openScreen(name){
- if(name==='languages'){languages();return}
- current=name;
- if(name==='home'){home();return}
- if(name==='control'){control();return}
- if(name==='settings'){settings();return}
- if(name==='themes'){themes();return}
- if(name==='ai'){ai();return}
- if(name==='apps'){apps();return}
- if(name==='store'){simple('AZN Store','فروشگاه برنامه‌های AZN');return}
- if(name==='browser'){simple('AZN Browser','مرورگر اختصاصی AZN');return}
- const names={
- gallery:'گالری',messages:'پیام‌ها',phone:'تماس‌ها',
- camera:'دوربین',files:'فایل‌ها',calendar:'تقویم',
- music:'موسیقی',video:'ویدئو'
- };
- simple(names[name]||'AZN', 'محیط '+(names[name]||'برنامه'));
+function sendAI(){
+ const input=document.getElementById('prompt'),value=input.value.trim();if(!value)return;
+ const chat=document.getElementById('chat');const user=document.createElement('div');user.className='message';user.textContent='شما: '+value;const reply=document.createElement('div');reply.className='message';reply.textContent='AZN AI: پیام در نمونه اولیه ثبت شد؛ اتصال به موتور هوش مصنوعی در مرحله بعد انجام می‌شود.';chat.append(user,reply);input.value='';
 }
-home();
+function voiceInfo(){toast('کنترل صوتی هنوز فعال نشده است')}
+function lock(){screen.innerHTML='<div class="logo" style="margin-top:65px">AZN</div><div class="subtitle">BEYOND MOBILE</div><div class="clock" style="margin-top:65px">'+time()+'</div><div class="date">'+date()+'</div><div style="text-align:center;font-size:60px;margin-top:80px">◎</div><button class="action" onclick="home()">باز کردن قفل نمایشی</button><p class="muted-note" style="text-align:center">این قفل صرفاً نمایشی است.</p>'}
+applySavedTheme();home();updateClock();setInterval(updateClock,1000);
 </script>
 </body>
 </html>
-
