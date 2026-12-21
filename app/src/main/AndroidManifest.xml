@@ -9,12 +9,10 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
-
-        <activity
+      <activity
             android:name=".BrowserActivity"
             android:exported="false" />
-
-        <activity
+      <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
