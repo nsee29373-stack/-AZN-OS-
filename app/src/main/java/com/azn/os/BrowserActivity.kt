@@ -1,3 +1,4 @@
+
 package com.azn.os
 
 import android.app.Activity
@@ -41,7 +42,7 @@ class BrowserActivity : Activity() {
         }
 
         address = EditText(this).apply {
-            singleLine = true
+            setSingleLine(true)
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
             hint = "آدرس سایت یا عبارت جست‌وجو"
@@ -125,5 +126,13 @@ class BrowserActivity : Activity() {
         } else {
             super.onBackPressed()
         }
+    }
+
+    override fun onDestroy() {
+        if (::browser.isInitialized) {
+            browser.stopLoading()
+            browser.destroy()
+        }
+        super.onDestroy()
     }
 }
