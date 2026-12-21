@@ -1,421 +1,453 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06152c">
-<title>AZN OS Native Alpha 2</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#071426">
+<title>AZN OS</title>
 <style>
 :root{
- color-scheme:dark;
- --bg:#06152c;
- --cyan:#39caff;
- --muted:#9bb5d1;
- --line:#2b5680
+ --bg:#071426;
+ --panel:#10233b;
+ --panel2:#142c49;
+ --line:rgba(255,255,255,.09);
+ --text:#f4f7ff;
+ --muted:#91a5c1;
+ --blue:#56a8ff;
+ --cyan:#5de2e6;
+ --radius:22px;
 }
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#020916;
- color:#f2f8ff;
- font-family:Tahoma,Arial,sans-serif
-}
-#device{
- max-width:520px;
- min-height:100dvh;
- margin:auto;
- padding:16px 18px 100px;
  background:
- radial-gradient(ellipse at 80% 8%,#124c8c 0,transparent 42%),
- linear-gradient(145deg,#06152c,#020b19)
+ radial-gradient(circle at 85% 5%,rgba(38,112,190,.22),transparent 30%),
+ linear-gradient(160deg,#08172b,#071426 65%,#0a1d35);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
 }
-.top{
- display:flex;
- justify-content:space-between;
- font-size:12px;
- color:#cde7ff
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{max-width:520px;margin:auto;padding:12px 15px 95px}
+.status{
+ height:30px;display:flex;align-items:center;
+ justify-content:space-between;color:#c4d5e9;font-size:12px;
 }
-.brand{
- text-align:center;
- margin:30px 0 4px;
- font-size:44px;
- font-weight:bold;
- letter-spacing:4px;
- text-shadow:0 0 25px var(--cyan)
+.status-right,.status-left{display:flex;align-items:center;gap:9px}
+.header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 2px 12px;
 }
-.sub{
- text-align:center;
- color:var(--cyan);
- font-size:12px
+.brand{font-size:24px;font-weight:900;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
+.avatar{
+ width:43px;height:43px;border-radius:15px;
+ background:linear-gradient(135deg,#2379d5,#50d4dc);
+ display:grid;place-items:center;font-size:20px;font-weight:bold;
+ box-shadow:0 7px 22px #1675bb44;
 }
-.clock{
- text-align:center;
- font-size:48px;
- margin:20px 0 0
+.clock-card{
+ margin-top:8px;padding:22px 20px;border:1px solid var(--line);
+ border-radius:27px;
+ background:linear-gradient(125deg,#153b62,#102742 65%,#12334c);
+ box-shadow:0 14px 35px #0003;
 }
-.date{
- text-align:center;
- color:var(--muted);
- font-size:12px;
- margin-bottom:25px
+.clock{font-size:48px;font-weight:300;letter-spacing:2px;direction:ltr;text-align:right}
+.date{font-size:12px;color:#c0d7ee;margin-top:9px}
+.clock-label{font-size:11px;color:#8fbde6;margin-bottom:8px}
+.section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:23px 3px 12px;font-size:15px;font-weight:bold;
 }
-.card{
- background:linear-gradient(145deg,#153a61,#091b33);
- border:1px solid var(--line);
- border-radius:20px;
- padding:16px;
- margin:12px 0
+.section-title button{border:0;background:none;color:var(--blue);font-size:11px}
+.weather{
+ display:flex;align-items:center;gap:14px;padding:17px;
+ border:1px solid var(--line);border-radius:var(--radius);
+ background:linear-gradient(120deg,#15304c,#10243a);
 }
-.head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:22px 2px 12px
+.weather-icon{
+ width:49px;height:49px;border-radius:16px;
+ background:#24496b;display:grid;place-items:center;font-size:26px;
 }
-.head button,.back{
- border:0;
- background:none;
- color:var(--cyan);
- padding:8px
+.weather strong{font-size:14px}
+.weather p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.ai-card{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px;border-radius:var(--radius);
+ background:linear-gradient(115deg,#183d68,#172d4a);
+ border:1px solid #4b9de044;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px 8px
+.ai-info{display:flex;align-items:center;gap:12px}
+.ai-icon{
+ width:48px;height:48px;border-radius:17px;
+ background:linear-gradient(135deg,#328bff,#6c72e8);
+ display:grid;place-items:center;font-size:23px;
 }
-.app{
- border:0;
- background:none;
- color:white;
- display:flex;
- align-items:center;
- flex-direction:column;
- gap:7px;
- font-size:11px
+.ai-card strong{font-size:14px}
+.ai-card p{font-size:11px;color:#adc3dd;margin:6px 0 0}
+.open-btn{
+ border:0;border-radius:12px;background:#3289e8;
+ padding:10px 13px;font-size:11px;font-weight:bold;
 }
-.ico{
- width:55px;
- height:55px;
- border-radius:18px;
- background:linear-gradient(145deg,#168bff,#123b79);
- display:grid;
- place-items:center;
- font-size:25px;
- border:1px solid #78d5ff88
+.apps{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:19px 10px;
 }
-.app:nth-child(4n+2) .ico{
- background:linear-gradient(145deg,#18b9d5,#14518b)
+.app-item{
+ border:0;background:none;text-align:center;padding:0;
+ min-width:0;
 }
-.app:nth-child(4n+3) .ico{
- background:linear-gradient(145deg,#8067ed,#283e91)
+.app-icon{
+ width:57px;height:57px;margin:auto auto 8px;
+ border-radius:19px;display:grid;place-items:center;
+ font-size:25px;box-shadow:0 7px 18px #0003;
+ border:1px solid #ffffff16;
 }
-.app:nth-child(4n) .ico{
- background:linear-gradient(145deg,#20a9a0,#145b70)
-}
-h2{
- font-size:20px;
- margin:12px 0 18px
-}
-.muted{
- color:var(--muted);
- font-size:12px;
- line-height:2
-}
-.row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:15px 2px;
- border-bottom:1px solid #ffffff18;
- font-size:13px
-}
-.row:last-child{border:0}
+.app-item span{font-size:10px;color:#d7e3f2}
+.c-blue{background:linear-gradient(145deg,#287edc,#174a91)}
+.c-purple{background:linear-gradient(145deg,#8c68df,#483b9c)}
+.c-green{background:linear-gradient(145deg,#36b98b,#13775f)}
+.c-orange{background:linear-gradient(145deg,#ef9a48,#bb572d)}
+.c-pink{background:linear-gradient(145deg,#e56b9a,#a93e76)}
+.c-dark{background:linear-gradient(145deg,#405773,#24374d)}
+.c-cyan{background:linear-gradient(145deg,#3cbec8,#167c98)}
+.c-red{background:linear-gradient(145deg,#e75f69,#a72e45)}
 .dock{
- position:fixed;
- bottom:10px;
- left:50%;
- transform:translateX(-50%);
- width:calc(100% - 32px);
- max-width:480px;
- background:#102a48ed;
- border:1px solid #3972a4;
- border-radius:22px;
- padding:8px;
- display:grid;
- grid-template-columns:repeat(5,1fr)
+ position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+ width:min(92%,480px);padding:11px 9px;
+ border-radius:24px;background:#132b46ed;
+ border:1px solid #ffffff19;backdrop-filter:blur(18px);
+ display:flex;justify-content:space-around;z-index:5;
+ box-shadow:0 10px 35px #0008;
 }
 .dock button{
- border:0;
- background:none;
- color:white;
- font-size:22px;
- padding:9px
+ background:none;border:0;display:grid;gap:5px;
+ justify-items:center;color:#c4d5e8;font-size:18px;
 }
-input{
- width:100%;
- padding:13px;
- border-radius:12px;
- border:1px solid var(--line);
- background:#07192d;
- color:white
+.dock small{font-size:9px}
+.page{display:none}
+.page.active{display:block}
+.page-head{
+ display:flex;align-items:center;gap:12px;
+ margin:14px 0 20px;
 }
-.btn{
- width:100%;
- border:0;
- border-radius:13px;
- padding:13px;
- margin-top:10px;
- background:linear-gradient(90deg,#0879db,#24baff);
- color:white;
- font-weight:bold
+.back{
+ width:40px;height:40px;border-radius:13px;
+ border:1px solid var(--line);background:var(--panel);
+ font-size:20px;
 }
-.btn.alt{
- background:#183858;
- border:1px solid #37658e
+.page-head h2{font-size:18px;margin:0}
+.page-head p{font-size:10px;color:var(--muted);margin:6px 0 0}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:20px;padding:17px;margin-bottom:13px;
 }
-.pill{
- display:inline-block;
- background:#123d61;
- padding:6px 10px;
- border-radius:20px;
- color:#bdeaff;
- font-size:11px
+.panel h3{font-size:14px;margin:0 0 12px}
+.panel p{font-size:12px;line-height:2;color:#b9cbe0}
+.action{
+ width:100%;padding:13px;border:1px solid var(--line);
+ background:var(--panel2);border-radius:13px;
+ text-align:right;margin-top:9px;font-size:12px;
 }
+.result{
+ color:var(--cyan);font-size:12px;line-height:2;
+ overflow-wrap:anywhere;margin-top:12px;
+}
+.media-preview{
+ width:100%;max-height:300px;object-fit:contain;
+ border-radius:15px;background:#071426;margin-top:12px;
+}
+input[type=file]{display:none}
+input[type=text]{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid var(--line);background:#091a2c;
+ color:white;font-family:inherit;margin-top:10px;
+}
+.player-controls{display:flex;gap:9px;margin-top:12px}
+.player-controls button{
+ flex:1;border:0;background:#244b72;padding:12px;
+ border-radius:12px;font-size:12px;
+}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.grid-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-tools button{
+ padding:16px 8px;background:var(--panel2);
+ border:1px solid var(--line);border-radius:16px;
+ font-size:12px;
+}
+.footer{text-align:center;color:#647d9a;font-size:9px;margin:25px 0}
 </style>
 </head>
-
 <body>
-<main id="device">
+<div id="app">
 
-<div class="top">
- <span id="time">--:--</span>
- <span>AZN NATIVE · ANDROID</span>
+<div class="status">
+ <div class="status-right">
+  <span id="statusTime">--:--</span>
+  <span>AZN OS</span>
+ </div>
+ <div class="status-left">
+  <span>◉</span><span>◖</span><span id="battery">باتری</span>
+ </div>
 </div>
 
-<section id="view"></section>
+<section id="homePage" class="page active">
+ <header class="header">
+  <div class="brand">AZN <small>BEYOND MOBILE</small></div>
+  <div class="avatar">A</div>
+ </header>
+
+ <div class="clock-card">
+  <div class="clock-label">زمان محلی</div>
+  <div class="clock" id="mainClock">00:00</div>
+  <div class="date" id="mainDate">در حال دریافت تاریخ...</div>
+ </div>
+
+ <div class="section-title"><span>وضعیت هوا</span></div>
+ <div class="weather">
+  <div class="weather-icon">☀</div>
+  <div>
+   <strong>اطلاعات آب‌وهوا</strong>
+   <p>اطلاعات آب‌وهوا در نسخه بعدی</p>
+  </div>
+ </div>
+
+ <div class="section-title"><span>دستیار هوشمند</span></div>
+ <div class="ai-card">
+  <div class="ai-info">
+   <div class="ai-icon">✦</div>
+   <div><strong>AZN AI</strong><p>دستیار هوشمند شما</p></div>
+  </div>
+  <button class="open-btn" onclick="openAI()">ورود</button>
+ </div>
+
+ <div class="section-title">
+  <span>برنامه‌های من</span>
+  <button onclick="showPage('appsPage')">همه برنامه‌ها ←</button>
+ </div>
+
+ <div class="apps">
+  <button class="app-item" onclick="openAI()"><div class="app-icon c-purple">✦</div><span>AZN AI</span></button>
+  <button class="app-item" onclick="openStore()"><div class="app-icon c-green">▣</div><span>فروشگاه</span></button>
+  <button class="app-item" onclick="openBrowser()"><div class="app-icon c-blue">◎</div><span>مرورگر</span></button>
+  <button class="app-item" onclick="openSettings()"><div class="app-icon c-dark">⚙</div><span>تنظیمات</span></button>
+  <button class="app-item" onclick="openGallery()"><div class="app-icon c-pink">▧</div><span>گالری</span></button>
+  <button class="app-item" onclick="openMessages()"><div class="app-icon c-cyan">▤</div><span>پیام‌ها</span></button>
+  <button class="app-item" onclick="openCalls()"><div class="app-icon c-green">☎</div><span>تماس‌ها</span></button>
+  <button class="app-item" onclick="openCamera()"><div class="app-icon c-orange">◉</div><span>دوربین</span></button>
+ </div>
+ <div class="footer">AZN OS · Android Experience</div>
+</section>
+
+<section id="appsPage" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('homePage')">›</button>
+  <div><h2>همه برنامه‌ها</h2><p>برنامه‌های نصب‌شده در AZN OS</p></div>
+ </div>
+ <div class="apps">
+  <button class="app-item" onclick="openAI()"><div class="app-icon c-purple">✦</div><span>AZN AI</span></button>
+  <button class="app-item" onclick="openStore()"><div class="app-icon c-green">▣</div><span>فروشگاه</span></button>
+  <button class="app-item" onclick="openBrowser()"><div class="app-icon c-blue">◎</div><span>مرورگر</span></button>
+  <button class="app-item" onclick="openSettings()"><div class="app-icon c-dark">⚙</div><span>تنظیمات</span></button>
+  <button class="app-item" onclick="openGallery()"><div class="app-icon c-pink">▧</div><span>گالری</span></button>
+  <button class="app-item" onclick="openFiles()"><div class="app-icon c-orange">▤</div><span>فایل‌ها</span></button>
+  <button class="app-item" onclick="openMusic()"><div class="app-icon c-purple">♫</div><span>موزیک</span></button>
+  <button class="app-item" onclick="openCamera()"><div class="app-icon c-orange">◉</div><span>دوربین</span></button>
+  <button class="app-item" onclick="openBattery()"><div class="app-icon c-green">▰</div><span>باتری</span></button>
+  <button class="app-item" onclick="openStorage()"><div class="app-icon c-blue">▦</div><span>حافظه</span></button>
+  <button class="app-item" onclick="openSecurity()"><div class="app-icon c-red">⬡</div><span>امنیت</span></button>
+  <button class="app-item" onclick="openDeviceInfo()"><div class="app-icon c-dark">ⓘ</div><span>درباره دستگاه</span></button>
+ </div>
+</section>
+
+<section id="appPage" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('homePage')">›</button>
+  <div><h2 id="pageTitle">برنامه</h2><p id="pageSubtitle">AZN OS</p></div>
+ </div>
+ <div id="pageContent"></div>
+</section>
+
+</div>
 
 <nav class="dock">
- <button onclick="home()">⌂</button>
- <button onclick="showApps()">▦</button>
- <button onclick="screen('ai')">◉</button>
- <button onclick="screen('shield')">♢</button>
- <button onclick="screen('settings')">⚙</button>
+ <button onclick="showPage('homePage')">⌂<small>خانه</small></button>
+ <button onclick="showPage('appsPage')">▦<small>برنامه‌ها</small></button>
+ <button onclick="openAI()">✦<small>دستیار</small></button>
+ <button onclick="openFiles()">▤<small>ابزارها</small></button>
+ <button onclick="openSettings()">⚙<small>تنظیمات</small></button>
 </nav>
 
-</main>
-
 <script>
-const view=document.getElementById('view');
+const $=id=>document.getElementById(id);
 
-const apps=[
- ['◉','AZN AI','ai'],
- ['▣','فروشگاه','store'],
- ['◎','AZN Browser','browser'],
- ['⚙','تنظیمات','settings'],
- ['▤','AZN Messages','messages'],
- ['☎','AZN Phone','phone'],
- ['▣','AZN Contacts','contacts'],
- ['▧','AZN Gallery','gallery'],
- ['▱','AZN Files','files'],
- ['▦','AZN Calendar','calendar'],
- ['♫','AZN Music','music'],
- ['▶','AZN Video','video'],
- ['▣','AZN Battery','battery'],
- ['♢','AZN Shield','shield'],
- ['◫','AZN Cleaner','cleaner'],
- ['▣','AZN Camera','camera']
-];
+function updateClock(){
+ const now=new Date();
+ $('mainClock').textContent=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false});
+ $('mainDate').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ $('statusTime').textContent=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+}
+updateClock();
+setInterval(updateClock,1000);
 
-function nativeCall(name,arg){
- if(!window.AZNNative){
-  alert('این قابلیت فقط در نسخه نصب‌شده اندروید فعال است.');
-  return;
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function nativeCall(name){
+ try{
+  if(window.AZNNative && typeof window.AZNNative[name]==='function'){
+   return window.AZNNative[name]();
+  }
+  return false;
+ }catch(e){showResult('خطا: '+e.message);return false;}
+}
+function showResult(message){
+ const box=$('pageResult');
+ if(box)box.textContent=message;
+}
+function makePage(title,subtitle,content){
+ $('pageTitle').textContent=title;
+ $('pageSubtitle').textContent=subtitle||'AZN OS';
+ $('pageContent').innerHTML=content;
+ showPage('appPage');
+}
+function openAI(){
+ makePage('AZN AI','دستیار هوشمند',`
+ <div class="panel">
+  <h3>دستیار هوشمند AZN</h3>
+  <p>این بخش برای اتصال به سرویس هوش مصنوعی آماده شده است. در این نسخه هنوز موتور هوش مصنوعی متصل نشده است.</p>
+  <div class="result">وضعیت: آماده اتصال به سرویس AI</div>
+ </div>`);
+}
+function openStore(){
+ makePage('فروشگاه','فروشگاه AZN',`
+ <div class="panel">
+  <h3>فروشگاه AZN</h3>
+  <p>بخش فروشگاه برای اتصال به فروشگاه آنلاین AZN آماده است.</p>
+  <button class="action" onclick="openBrowser()">باز کردن مرورگر</button>
+ </div>`);
+}
+function openBrowser(){nativeCall('openBrowser');}
+function openSettings(){
+ makePage('تنظیمات','مدیریت دستگاه',`
+ <div class="panel">
+  <h3>تنظیمات دستگاه</h3>
+  <button class="action" onclick="openDeviceInfo()">اطلاعات دستگاه</button>
+  <button class="action" onclick="openBattery()">وضعیت باتری</button>
+  <button class="action" onclick="openStorage()">وضعیت حافظه</button>
+  <button class="action" onclick="openSecurity()">امنیت دستگاه</button>
+  <button class="action" onclick="nativeCall('openAndroidSettings')">تنظیمات اندروید</button>
+ </div>`);
+}
+function openCamera(){
+ makePage('دوربین','ثبت تصویر',`
+ <div class="panel">
+  <h3>دوربین AZN</h3>
+  <p>برای گرفتن عکس از دوربین دستگاه استفاده کنید.</p>
+  <button class="action" onclick="nativeCall('openCamera')">باز کردن دوربین و ثبت عکس</button>
+  <div id="imageResult"></div>
+ </div>`);
+}
+function openGallery(){
+ makePage('گالری','تصاویر دستگاه',`
+ <div class="panel">
+  <h3>گالری تصاویر</h3>
+  <button class="action" onclick="nativeCall('openGallery')">انتخاب تصویر از دستگاه</button>
+  <div id="imageResult"></div>
+ </div>`);
+}
+function openFiles(){
+ makePage('فایل‌ها','مدیریت فایل',`
+ <div class="panel">
+  <h3>مدیریت فایل‌ها</h3>
+  <p>انتخاب فایل از حافظه دستگاه با انتخاب‌گر امن اندروید.</p>
+  <button class="action" onclick="nativeCall('openFiles')">انتخاب فایل</button>
+  <div id="pageResult" class="result"></div>
+ </div>`);
+}
+function openMusic(){
+ makePage('موزیک','پخش موسیقی',`
+ <div class="panel">
+  <h3>پخش‌کننده موسیقی</h3>
+  <button class="action" onclick="nativeCall('openMusic')">انتخاب فایل صوتی</button>
+  <div id="musicName" class="result">هنوز فایلی انتخاب نشده است.</div>
+  <div class="player-controls">
+   <button onclick="nativeCall('playMusic')">پخش</button>
+   <button onclick="nativeCall('pauseMusic')">مکث</button>
+   <button onclick="nativeCall('stopMusic')">توقف</button>
+  </div>
+ </div>`);
+}
+function openBattery(){
+ makePage('باتری','اطلاعات واقعی باتری',`
+ <div class="panel">
+  <h3>وضعیت باتری</h3>
+  <button class="action" onclick="nativeCall('showBattery')">دریافت وضعیت باتری</button>
+  <div id="pageResult" class="result"></div>
+ </div>`);
+ nativeCall('showBattery');
+}
+function openStorage(){
+ makePage('حافظه','فضای ذخیره‌سازی',`
+ <div class="panel">
+  <h3>وضعیت حافظه دستگاه</h3>
+  <button class="action" onclick="nativeCall('showStorage')">بررسی حافظه</button>
+  <div id="pageResult" class="result"></div>
+ </div>`);
+ nativeCall('showStorage');
+}
+function openSecurity(){
+ makePage('امنیت','امنیت دستگاه',`
+ <div class="panel">
+  <h3>امنیت اندروید</h3>
+  <p>این بخش تنظیمات امنیتی خود اندروید را باز می‌کند. این نسخه هنوز موتور مستقل اسکن بدافزار ندارد.</p>
+  <button class="action" onclick="nativeCall('showSecurity')">باز کردن تنظیمات امنیتی</button>
+  <div id="pageResult" class="result"></div>
+ </div>`);
+}
+function openDeviceInfo(){
+ makePage('درباره دستگاه','اطلاعات سخت‌افزاری و نرم‌افزاری',`
+ <div class="panel">
+  <h3>اطلاعات دستگاه</h3>
+  <button class="action" onclick="nativeCall('deviceInfo')">دریافت اطلاعات دستگاه</button>
+  <div id="pageResult" class="result"></div>
+ </div>`);
+ nativeCall('deviceInfo');
+}
+function openMessages(){nativeCall('openMessages');}
+function openCalls(){nativeCall('openCalls');}
+
+window.AZNResult={
+ show:function(message){
+  const box=$('pageResult');
+  if(box)box.textContent=message;
+ },
+ battery:function(message){
+  const box=$('pageResult');
+  if(box)box.textContent=message;
+  $('battery').textContent=message;
+ },
+ image:function(uri){
+  const box=$('imageResult');
+  if(!box)return;
+  const img=document.createElement('img');
+  img.className='media-preview';
+  img.src=uri;
+  box.innerHTML='';
+  box.appendChild(img);
+ },
+ music:function(name){
+  const box=$('musicName');
+  if(box)box.textContent='فایل انتخاب‌شده: '+name;
+ },
+ file:function(name){
+  const box=$('pageResult');
+  if(box)box.textContent='فایل انتخاب‌شده: '+name;
  }
-
- const fn=window.AZNNative[name];
-
- if(typeof fn==='function'){
-  fn(arg||'');
- }else{
-  alert('این قابلیت در هسته بومی موجود نیست.');
- }
-}
-
-function home(){
- view.innerHTML=
- '<div class="brand">AZN</div>'+
- '<div class="sub">BEYOND MOBILE · NATIVE EDITION</div>'+
- '<div class="clock" id="clock"></div>'+
- '<div class="date">'+
- new Date().toLocaleDateString('fa-IR',{dateStyle:'full'})+
- '</div>'+
- '<div class="card">'+
- '<span class="pill">هسته بومی اندروید متصل است</span>'+
- '<p class="muted">برنامه‌ها از طریق امکانات واقعی اندروید اجرا می‌شوند. هر دسترسی حساس با انتخاب یا تأیید کاربر انجام می‌شود.</p>'+
- '</div>'+
- '<div class="head">'+
- '<b>برنامه‌های اختصاصی AZN</b>'+
- '<button onclick="showApps()">همه برنامه‌ها ←</button>'+
- '</div>'+
- '<div class="grid">'+
- apps.slice(0,8).map(appButton).join('')+
- '</div>';
-
- tick();
-}
-
-function appButton(a){
- return '<button class="app" onclick="screen(\''+
- a[2]+'\')">'+
- '<span class="ico">'+a[0]+'</span>'+
- '<span>'+a[1]+'</span>'+
- '</button>';
-}
-
-function showApps(){
- view.innerHTML=
- '<button class="back" onclick="home()">← خانه</button>'+
- '<h2>همه برنامه‌ها</h2>'+
- '<div class="grid">'+
- apps.map(appButton).join('')+
- '</div>';
-}
-
-function screen(id){
-
- const data={
-
- browser:[
- 'AZN Browser',
- 'مرورگر داخلی با نوار آدرس، جست‌وجو و پیمایش صفحات.',
- '<input id="url" value="https://www.google.com" placeholder="آدرس یا عبارت جست‌وجو">'+
- '<button class="btn" onclick="nativeCall(\'openBrowser\',document.getElementById(\'url\').value)">اجرای مرورگر AZN</button>'
- ],
-
- battery:[
- 'AZN Battery',
- 'خواندن درصد و وضعیت باتری از Android BatteryManager.',
- '<button class="btn" onclick="nativeCall(\'showBattery\')">نمایش وضعیت واقعی باتری</button>'
- ],
-
- shield:[
- 'AZN Shield',
- 'مرکز امنیت و حریم خصوصی. برای حفاظت پایه به تنظیمات امنیتی اندروید هدایت می‌شوید. این نسخه اسکنر بدافزار نیست.',
- '<button class="btn" onclick="nativeCall(\'showSecurity\')">بازکردن مرکز امنیتی</button>'
- ],
-
- cleaner:[
- 'AZN Cleaner',
- 'نمایش فضای کل و آزاد حافظه داخلی. حذف خودکار فایل‌ها یا داده برنامه‌ها انجام نمی‌شود.',
- '<button class="btn" onclick="nativeCall(\'showStorage\')">بررسی فضای ذخیره‌سازی</button>'
- ],
-
- contacts:[
- 'AZN Contacts',
- 'انتخاب مخاطب از دفترچه تلفن اندروید؛ بدون خواندن یا کپی‌کردن فهرست مخاطبان.',
- '<button class="btn" onclick="nativeCall(\'openContacts\')">انتخاب مخاطب</button>'
- ],
-
- phone:[
- 'AZN Phone',
- 'بازکردن شماره‌گیر گوشی. تماس نهایی را خود کاربر انجام می‌دهد.',
- '<button class="btn" onclick="nativeCall(\'openDialer\')">بازکردن شماره‌گیر</button>'
- ],
-
- files:[
- 'AZN Files',
- 'انتخاب فایل از حافظه گوشی با انتخاب‌گر رسمی اندروید.',
- '<button class="btn" onclick="nativeCall(\'openFiles\')">انتخاب فایل</button>'
- ],
-
- gallery:[
- 'AZN Gallery',
- 'انتخاب تصویر از گالری گوشی.',
- '<button class="btn" onclick="nativeCall(\'openGallery\')">بازکردن گالری</button>'
- ],
-
- camera:[
- 'AZN Camera',
- 'اجرای دوربین نصب‌شده گوشی.',
- '<button class="btn" onclick="nativeCall(\'openCamera\')">بازکردن دوربین</button>'
- ],
-
- messages:[
- 'AZN Messages',
- 'نوشتن پیامک در برنامه پیام‌رسان پیش‌فرض؛ ارسال با تأیید کاربر.',
- '<button class="btn" onclick="nativeCall(\'composeSms\')">نوشتن پیامک</button>'
- ],
-
- calendar:[
- 'AZN Calendar',
- 'ساخت رویداد در تقویم گوشی.',
- '<button class="btn" onclick="nativeCall(\'openCalendar\')">ایجاد رویداد</button>'
- ],
-
- music:[
- 'AZN Music',
- 'انتخاب فایل صوتی از گوشی. پخش با برنامه سازگار دستگاه انجام می‌شود.',
- '<button class="btn" onclick="nativeCall(\'openMusic\')">انتخاب موسیقی</button>'
- ],
-
- video:[
- 'AZN Video',
- 'انتخاب فایل ویدئویی از گوشی.',
- '<button class="btn" onclick="nativeCall(\'openVideo\')">انتخاب ویدئو</button>'
- ],
-
- ai:[
- 'AZN AI',
- 'نسخه فعلی موتور هوش مصنوعی متصل ندارد. دستورات آفلاین ساده در مرحله بعد اضافه می‌شوند.',
- '<p class="muted">برای پاسخ هوشمند واقعی به مدل AI و اتصال امن نیاز است.</p>'
- ],
-
- store:[
- 'AZN Store',
- 'فروشگاه برنامه‌های اختصاصی AZN در حال توسعه است.',
- '<p class="muted">فروشگاه هنوز منبع نصب و به‌روزرسانی برنامه ندارد.</p>'
- ],
-
- settings:[
- 'تنظیمات AZN',
- 'اطلاعات پایه دستگاه و نسخه برنامه.',
- '<button class="btn" onclick="nativeCall(\'showDeviceInfo\')">اطلاعات دستگاه</button>'+
- '<button class="btn alt" onclick="nativeCall(\'showSecurity\')">امنیت اندروید</button>'
- ]
-
- };
-
- const d=data[id]||['AZN','این بخش آماده نشده است',''];
-
- view.innerHTML=
- '<button class="back" onclick="showApps()">← برنامه‌ها</button>'+
- '<h2>'+d[0]+'</h2>'+
- '<div class="card"><p class="muted">'+d[1]+'</p>'+
- d[2]+'</div>';
-}
-
-function tick(){
- const e=document.getElementById('clock');
- if(e){
-  e.textContent=new Date().toLocaleTimeString(
-   'fa-IR',
-   {hour:'2-digit',minute:'2-digit'}
-  );
- }
-}
-
-home();
-
-setInterval(()=>{
- document.getElementById('time').textContent=
- new Date().toLocaleTimeString(
-  'fa-IR',
-  {hour:'2-digit',minute:'2-digit'}
- );
- tick();
-},1000);
+};
 </script>
-
 </body>
 </html>
